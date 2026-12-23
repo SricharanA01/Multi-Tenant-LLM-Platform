@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/llm}
+    username: ${DATABASE_USER:llm}
+    password: ${DATABASE_PASSWORD:llm}
+  sql:
+    init:
+      mode: always
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 600ms
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    redis:
+      enabled: false
+server:
+  port: 8080
+  error:
+    include-message: never
+platform:
+  demo-enabled: ${DEMO_ENABLED:false}
+  demo-key-a: ${DEMO_KEY_A:}
+  demo-key-b: ${DEMO_KEY_B:}
+  demo-member-key: ${DEMO_MEMBER_KEY:}
+  daily-limit: ${DAILY_LIMIT:100}
+  provider-url: ${LLM_PROVIDER_URL:}
+  provider-key: ${LLM_PROVIDER_KEY:}
+  provider-model: ${LLM_PROVIDER_MODEL:}
