@@ -1,0 +1,10 @@
+.git
+.gcloudignore
+#!include:.gitignore
+.env
+.env.*
+**/.env
+**/.env.*
+**/node_modules
+**/target
+**/dist
